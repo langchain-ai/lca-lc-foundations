@@ -92,12 +92,12 @@ class EnvironmentTests(unittest.TestCase):
         def respond(request):
             requests.append(request)
             return httpx.Response(200, json={"id": "chatcmpl-test", "object": "chat.completion",
-                "created": 0, "model": "gpt-5-nano", "choices": [{"index": 0,
+                "created": 0, "model": "gpt-6-luna", "choices": [{"index": 0,
                 "message": {"role": "assistant", "content": "gateway chat works"},
                 "finish_reason": "stop"}]})
 
         with httpx.Client(transport=httpx.MockTransport(respond)) as client:
-            model = init_chat_model("openai:gpt-5-nano", http_client=client,
+            model = init_chat_model("openai:gpt-6-luna", http_client=client,
                                     use_responses_api=False, max_retries=0)
             self.assertEqual(model.invoke("ping").content, "gateway chat works")
         self.assertEqual(str(requests[0].url),
@@ -105,7 +105,7 @@ class EnvironmentTests(unittest.TestCase):
         self.assertEqual(requests[0].headers["authorization"], "Bearer gateway-test-key")
         with httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(
                 401, json={"error": {"message": "Invalid API key", "type": "authentication_error"}}))) as client:
-            model = init_chat_model("openai:gpt-5-nano", http_client=client,
+            model = init_chat_model("openai:gpt-6-luna", http_client=client,
                                     use_responses_api=False, max_retries=0)
             with self.assertRaises(AuthenticationError):
                 model.invoke("ping")
@@ -115,7 +115,7 @@ class EnvironmentTests(unittest.TestCase):
             with self.subTest(flag=flag):
                 os.environ.update(LANGSMITH_GATEWAY=flag, OPENAI_API_KEY="direct-test-key",
                                   LANGSMITH_GATEWAY_API_KEY="gateway-test-key")
-                model = init_chat_model("openai:gpt-5-nano")
+                model = init_chat_model("openai:gpt-6-luna")
                 self.assertEqual(model.openai_api_key.get_secret_value(), "direct-test-key")
                 self.assertIsNone(model.openai_api_base)
 

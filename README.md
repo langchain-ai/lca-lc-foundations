@@ -65,7 +65,7 @@ from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
 
 load_dotenv()
-model = init_chat_model("openai:gpt-5-nano")
+model = init_chat_model("openai:gpt-6-luna")
 print(model.invoke("Reply with: gateway chat works").content)
 ```
 
@@ -279,7 +279,7 @@ pip install -r requirements.txt
 
 ### Model Providers
 
-If you don't have an OpenAI API key, you can sign up [here](https://openai.com/index/openai-api/). The course primarily uses gpt-5-nano which is very inexpensive.  If desired, you may also obtain additional API keys for [Anthropic](https://console.anthropic.com) or [Google](https://ai.google.dev/gemini-api/docs/quickstart).
+If you don't have an OpenAI API key, you can sign up [here](https://openai.com/index/openai-api/). The course primarily uses gpt-6-luna which is very inexpensive.  If desired, you may also obtain additional API keys for [Anthropic](https://console.anthropic.com) or [Google](https://ai.google.dev/gemini-api/docs/quickstart).
 
 This course has been created using particular models and model providers.  You can use other providers, but you will need to update the API keys in the .env file and make some necessary code changes. LangChain supports many chat model providers. [More Info](https://docs.langchain.com/oss/python/integrations/providers/all_providers).
 
@@ -297,7 +297,7 @@ model = init_chat_model(
 agent = create_agent(model=model)
 ```
 
-The introductory OpenAI model examples also select the Responses API explicitly. The course keeps `gpt-5-nano` as its default; model availability depends on your OpenAI account. The `gpt-audio` example uses Chat Completions instead.
+The introductory OpenAI model examples also select the Responses API explicitly. The course keeps `gpt-6-luna` as its default; model availability depends on your OpenAI account. The `gpt-audio` example uses Chat Completions instead.
 
 Tavily is a search provider that returns search results in an LLM-friendly way. They have a generous free tier. [Tavily](https://tavily.com)
 
